@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuddle Cloud</title>
+    
+    <style>
+        /* Reset basico y tipografia */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: rgb(250, 250, 250);
+            color: #4b5455;
+        }
+
+        /* --clases utilitarias-- */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #91d3d3;
+            padding: 25px 0;
+        }
+
+        .bolt {
+            color: rgb(189, 179, 40);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4b5455;
+            text-transform: capitalize;
+        }
+
+        /* --encabezado y menu horizontal-- */
+        #main-header {
+            background-color: #1b1515;
+            color: rgb(69, 90, 83);
+            padding: 20px;
+            text-align: center;
+        }
+
+        #navbar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        #navbar a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        #navbar a:hover {
+            color: #91d3d3;
+        }
+
+        /* --descripcion del negocio-- */
+        #about {
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* --mision y vision (flexbox)-- */
+        #mission-vision {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .box {
+            background-color: #91d3d3;
+            flex: 1;
+            min-width: 280px;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 5px solid #97c7d3;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .box h3 {
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        /* --- Galería de Productos (Grid/Flexbox) --- */
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .product-card {
+            background: white;
+            width: 250px;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(43, 22, 22, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .brand {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin: 5px 0;
+        }
+
+        .product-card p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 15px;
+            height: 60px; /* Mantiene la misma altura en todas las tarjetas */
+        }
+
+        .price {
+            font-size: 1.4rem !important;
+            font-weight: bold;
+            color: #f08579 !important;
+        }
+
+        /* --- Botones --- */
+        .btn-cart, .btn-submit {
+            background-color: #39ce77;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cart:hover, .btn-submit:hover {
+            background-color: #219a52;
+        }
+
+        /* --- Formulario de Contacto --- */
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgb(238, 238, 238);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #8a8686;
+            border-radius: 5px;
+            font-family: inherit;
+            text-align: left;
+        }
+
+        /* --- Pie de Página --- */
+        #main-footer {
+            background-color: #747272;
+            color: #fdfdfd;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <h1>Cuddle Cloud Store 🧸</h1>
+        <nav id="navbar">
+            <ul>
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#products">Productos</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="container">
+            <h2>Hola amantes de los abrazos</h2>
+            <p>Bienvenido a Cuddle Cloud, el lugar perfecto para encontrar a tu nuevo mejor amigo peludo. Explora nuestra familia de peluches súper suaves y listos para jugar.</p>
+        </section>
+
+        <section id="mission-vision" class="container">
+            <div class="box">
+                <h3>Nuestra Misión</h3>
+                <p>Ofrecer peluches seguros, súper suaves y de alta calidad que brinden alegría, consuelo y compañía a los más pequeños en cada etapa de su infancia.</p>
+            </div>
+
+            <div class="box">
+                <h3>Nuestra Visión</h3>
+                <p>Ser la tienda mágica favorita de las familias, reconocida por crear compañeros entrañables que formen parte de los recuerdos más lindos de la niñez.</p>
+            </div>
+        </section>
+
+        <section id="products" class="container">
+            <h2>Nuestros productos estrella</h2>
+            <div class="gallery-grid">
+                <article class="product-card">
+                    <img src="./osito 1..jpg" alt="Honey Paws">
+                    <h3>Osito Clásico</h3>
+                    <p>Un osito tradicional y súper suave con un lindo moño azul, ideal para el primer abrazo del bebé.</p>
+                    <p class="price">$10.00</p>
+                    <button class="btn-cart">Añadir al carrito</button>
+                </article>
+
+                <article class="product-card">
+                    <img src="./osito 2..jpg" alt="Luna Sparkle">
+                    <h3>Unicornio Pastel</h3>
+                    <p>Un unicornio mágico con crin de arcoíris y un cuerno brillante que inspira dulces sueños.</p>
+                    <p class="price">$15.25</p>
+                    <button class="btn-cart">Añadir al carrito</button>
+                </article>
+
+                <article class="product-card">
+                    <img src="./osito 3..jpg" alt="Pip Bunny">
+                    <h3>El Conejito</h3>
+                    <p>Tierno conejito gris de orejas largas y caídas, abrigado con una bufanda calientita.</p>
+                    <p class="price">$13.00</p>
+                    <button class="btn-cart">Añadir al carrito</button>
+                </article>
+
+                <article class="product-card">
+                    <img src="./osito 4..jpg" alt="Sunny Lion">
+                    <h3>El León amigable</h3>
+                    <p>Un valiente y simpático leoncito con una melena esponjosa y 100% segura para los más pequeños.</p>
+                    <p class="price">$10.00</p>
+                    <button class="btn-cart">Añadir al carrito</button>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="container">
+            <h2>Contáctanos</h2>
+            <form action="#" class="contact-form">
+                <label for="name">Nombre completo:</label>
+                <input type="text" id="name" placeholder="Ej. Consuelo Arminda Valdez">
+
+                <label for="email">Correo electrónico:</label>
+                <input type="email" id="email" placeholder="tu@correo.com" required>
+
+                <label for="message">Tu mensaje:</label>
+                <textarea id="message" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea>
+
+                <button type="submit" class="btn-submit">Enviar mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; Cuddle Cloud Store El Salvador. Todos los derechos reservados.</p>
+        <p>Diseño con 💻 por una estudiante de bachillerato.</p>
+    </footer>
+</body>
+</html>
